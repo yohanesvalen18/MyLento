@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>update</title>
+
+    <!-- font awesome cdn link  -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
+    />
+
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <section class="flex">
+        <a href="home.html" class="logo"
+          ><img src="images/MyLentoLogo.png"
+        /></a>
+
+        <div class="icons">
+          <div id="menu-btn" class="fas fa-bars"></div>
+          <div id="user-btn" class="fas fa-user"></div>
+          <div id="toggle-btn" class="fas fa-sun"></div>
+        </div>
+
+        <div class="iconscoin">
+          <p>2</p>
+          <div id="coin-btn" class="fas fa-coins"></div>
+        </div>
+
+        <div class="profile">
+          <img src="images/pic-1.jpg" class="image user-avatar" alt="" />
+          <h3 class="name user-name">Ardaffa</h3>
+          <p class="role">siswa</p>
+          <a href="profile.html" class="btn">Lihat profile</a>
+        </div>
+      </section>
+    </header>
+
+    <div class="side-bar">
+      <div id="close-btn">
+        <i class="fas fa-times"></i>
+      </div>
+
+      <div class="profile">
+        <img src="images/pic-1.jpg" class="image user-avatar" alt="" />
+        <h3 class="name user-name">Ardaffa</h3>
+        <p class="role">siswa</p>
+        <a href="profile.html" class="btn">Lihat profil</a>
+      </div>
+
+      <nav class="navbar">
+        <a href="home.html"
+          ><i class="fas fa-graduation-cap"></i><span>Beranda</span></a
+        >
+        <a href="about.html"
+          ><i class="fas fa-question"></i><span>Tentang</span></a
+        >
+        <a href="teachers.html"
+          ><i class="fas fa-chalkboard-user"></i><span>Mentor</span></a
+        >
+        <a href="contact.html"
+          ><i class="fas fa-headset"></i><span>Kontak</span></a
+        >
+      </nav>
+    </div>
+
+    <section class="form-container">
+      <form id="update-form" novalidate>
+        <h3>Ubah profil</h3>
+        <p>update name</p>
+        <input
+          type="text"
+          id="input-name"
+          name="name"
+          placeholder="Masukkan nama baru"
+          maxlength="50"
+          class="box"
+        />
+        <p>update email</p>
+        <input
+          type="email"
+          id="input-email"
+          name="email"
+          placeholder="Masukkan email baru"
+          maxlength="50"
+          class="box"
+        />
+        <p>previous password</p>
+        <input
+          type="password"
+          name="old_pass"
+          placeholder="enter your old password"
+          maxlength="20"
+          class="box"
+        />
+        <p>new password</p>
+        <input
+          type="password"
+          name="new_pass"
+          placeholder="enter your new password"
+          maxlength="20"
+          class="box"
+        />
+        <p>confirm password</p>
+        <input
+          type="password"
+          name="c_pass"
+          placeholder="confirm your new password"
+          maxlength="20"
+          class="box"
+        />
+        <p>update pic</p>
+        <input type="file" id="input-pic" accept="image/*" class="box" />
+
+        <a href="home.html" id="submit-btn" class="inline-btn"
+          >Perbarui Profil</a
+        >
+      </form>
+    </section>
+
+    <!-- custom js file link  -->
+    <script src="js/script.js"></script>
+
+    <script>
+      // 1. Tampilkan data tersimpan saat halaman update dibuka
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedName = localStorage.getItem("profileName");
+        const savedEmail = localStorage.getItem("profileEmail");
+        const savedAvatar = localStorage.getItem("profileAvatar");
+
+        if (savedName) {
+          document
+            .querySelectorAll(".user-name")
+            .forEach((el) => (el.textContent = savedName));
+          document.getElementById("input-name").value = savedName;
+        }
+        if (savedEmail) {
+          document.getElementById("input-email").value = savedEmail;
+        }
+        if (savedAvatar) {
+          document
+            .querySelectorAll(".user-avatar")
+            .forEach((el) => (el.src = savedAvatar));
+        }
+      });
+
+      // Fungsi kompresi gambar agar muat di localStorage
+      function compressImage(file, maxWidth, callback) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            callback(canvas.toDataURL("image/jpeg", 0.7));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // 2. Fungsi utama untuk menyimpan profil
+      function saveProfile(e) {
+        e.preventDefault();
+
+        const newName = document.getElementById("input-name").value.trim();
+        const newEmail = document.getElementById("input-email").value.trim();
+        const picInput = document.getElementById("input-pic");
+
+        try {
+          if (newName !== "") {
+            localStorage.setItem("profileName", newName);
+          }
+          if (newEmail !== "") {
+            localStorage.setItem("profileEmail", newEmail);
+          }
+
+          if (picInput.files && picInput.files[0]) {
+            compressImage(picInput.files[0], 300, function (compressedDataUrl) {
+              try {
+                localStorage.setItem("profileAvatar", compressedDataUrl);
+              } catch (err) {
+                alert("Ukuran foto terlalu besar, hanya nama yang diperbarui.");
+              }
+              alert("Profil berhasil diperbarui!");
+              window.location.href = "home.html";
+            });
+          } else {
+            alert("Profil berhasil diperbarui!");
+            window.location.href = "home.html";
+          }
+        } catch (err) {
+          alert("Gagal menyimpan profil: " + err.message);
+        }
+      }
+
+      // Jalankan baik saat tombol diklik maupun saat menekan Enter di form
+      document
+        .getElementById("submit-btn")
+        .addEventListener("click", saveProfile);
+      document
+        .getElementById("update-form")
+        .addEventListener("submit", saveProfile);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLento - Pembayaran Konsultasi</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body class="Pembayaran_body">
+    <div class="Pembayaran_container">
+        <section class="Pembayaran" id="Pembayaran">
+            <nav class="main-navbar">
+                <a href="index.html" class="logo">
+                    <img src="images/home/MyLentoLogo.png" alt="Logo MyLento">
+                </a>
+                <span class="navbar-text">Pembayaran Konsultasi MyLento</span>
+            </nav>
+        </section>
+
+        <form id="paymentForm" novalidate>
+            <div class="form-group">
+                <label for="name">Nama:</label>
+                <input type="text" id="name" name="name" maxlength="50" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" maxlength="50" required>
+            </div>
+            <div class="form-group">
+                <label for="education">Jenjang Pendidikan:</label>
+                <select id="education" name="education" required>
+                    <option value="">Pilih Jenjang</option>
+                    <option value="sd">SD</option>
+                    <option value="smp">SMP</option>
+                    <option value="sma">SMA</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="grade">Kelas:</label>
+                <select id="grade" name="grade" required>
+                    <option value="">Pilih Jenjang terlebih dahulu</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pilih Jumlah Koin:</label>
+                <!-- Ubah harga di atribut data-price (dalam Rupiah) -->
+                <div class="coin-options">
+                    <div class="coin-option" data-coins="2" data-price="20000" tabindex="0">2 Koin<small>Rp20.000</small></div>
+                    <div class="coin-option" data-coins="5" data-price="45000" tabindex="0">5 Koin<small>Rp45.000</small></div>
+                    <div class="coin-option" data-coins="10" data-price="85000" tabindex="0">10 Koin<small>Rp85.000</small></div>
+                </div>
+            </div>
+
+            <p class="form-error" id="formError" aria-live="polite"></p>
+
+            <button type="submit" class="btn" id="confirmBtn">Konfirmasi</button>
+        </form>
+
+        <div id="qrCode">
+            <div class="payment-summary" id="paymentSummary"></div>
+            <img src="images/home/qris.png" alt="Kode QRIS untuk pembayaran">
+            <p class="payment-note">Scan kode QRIS di atas, lalu tekan tombol <b>Saya Sudah Bayar</b>.</p>
+            <button type="button" class="btn" id="payBtn">Saya Sudah Bayar</button>
+            <button type="button" class="btn btn-secondary" id="backBtn">Ubah Pesanan</button>
+        </div>
+    </div>
+
+    <script>
+        const educationSelect = document.getElementById('education');
+        const gradeSelect = document.getElementById('grade');
+        const coinOptions = document.querySelectorAll('.coin-option');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const qrCode = document.getElementById('qrCode');
+        const payBtn = document.getElementById('payBtn');
+        const backBtn = document.getElementById('backBtn');
+        const paymentForm = document.getElementById('paymentForm');
+        const formError = document.getElementById('formError');
+        const paymentSummary = document.getElementById('paymentSummary');
+
+        const maxGrades = { sd: 6, smp: 3, sma: 3 };
+        // Nomor kelas sebenarnya: SMP = kelas 7-9, SMA = kelas 10-12
+        const gradeOffset = { sd: 0, smp: 6, sma: 9 };
+
+        let selectedCoin = null;
+
+        const formatRupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
+
+        educationSelect.addEventListener('change', () => {
+            const education = educationSelect.value;
+            gradeSelect.innerHTML = '';
+
+            if (!maxGrades[education]) {
+                gradeSelect.innerHTML = '<option value="">Pilih Jenjang terlebih dahulu</option>';
+                return;
+            }
+
+            gradeSelect.innerHTML = '<option value="">Pilih Kelas</option>';
+            for (let i = 1; i <= maxGrades[education]; i++) {
+                const grade = i + gradeOffset[education];
+                const option = document.createElement('option');
+                option.value = grade;
+                option.textContent = `Kelas ${grade}`;
+                gradeSelect.appendChild(option);
+            }
+        });
+
+        const selectCoin = (option) => {
+            coinOptions.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+            selectedCoin = {
+                coins: parseInt(option.dataset.coins, 10),
+                price: parseInt(option.dataset.price, 10)
+            };
+            formError.textContent = '';
+        };
+
+        coinOptions.forEach(option => {
+            option.addEventListener('click', () => selectCoin(option));
+            option.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectCoin(option);
+                }
+            });
+        });
+
+        paymentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!paymentForm.checkValidity()) {
+                formError.textContent = 'Mohon lengkapi semua data dengan benar.';
+                paymentForm.reportValidity();
+                return;
+            }
+            if (!selectedCoin) {
+                formError.textContent = 'Silakan pilih jumlah koin terlebih dahulu.';
+                return;
+            }
+
+            formError.textContent = '';
+            paymentSummary.innerHTML = '';
+            const rows = [
+                ['Nama', paymentForm.name.value.trim()],
+                ['Jenjang', `${educationSelect.value.toUpperCase()} - Kelas ${gradeSelect.value}`],
+                ['Jumlah Koin', `${selectedCoin.coins} Koin`],
+                ['Total Bayar', formatRupiah(selectedCoin.price)]
+            ];
+            rows.forEach(([label, value]) => {
+                const row = document.createElement('p');
+                const b = document.createElement('b');
+                b.textContent = label + ': ';
+                row.append(b, value); // aman: teks, bukan HTML
+                paymentSummary.appendChild(row);
+            });
+
+            paymentForm.style.display = 'none';
+            qrCode.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        backBtn.addEventListener('click', () => {
+            qrCode.style.display = 'none';
+            paymentForm.style.display = 'block';
+        });
+
+        payBtn.addEventListener('click', () => {
+            // Belum ada backend: saldo koin disimpan di localStorage browser
+            const current = parseInt(localStorage.getItem('mylento-coins') || '0', 10);
+            localStorage.setItem('mylento-coins', current + selectedCoin.coins);
+
+            alert(`Terima kasih, pembayaran berhasil! ${selectedCoin.coins} koin telah ditambahkan ke akun Anda.`);
+            window.location.href = 'desgin/home.html';
+        });
+    </script>
+</body>
+
+</html>

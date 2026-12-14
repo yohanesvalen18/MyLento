@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyLento - Kontak</title>
+
+    <!-- font awesome cdn link  -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
+    />
+
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      .contact .box-container {
+        align-items: stretch;
+      }
+
+      .contact .box-container .box {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        height: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <section class="flex">
+        <a href="home.html" class="logo"
+          ><img src="images/MyLentoLogo.png" alt="Logo MyLento"
+        /></a>
+
+        <div class="icons">
+          <div id="menu-btn" class="fas fa-bars"></div>
+          <div id="user-btn" class="fas fa-user"></div>
+          <div id="toggle-btn" class="fas fa-sun"></div>
+        </div>
+
+        <div class="iconscoin">
+          <p>2</p>
+          <div id="coin-btn" class="fas fa-coins"></div>
+        </div>
+
+        <div class="profile">
+          <img
+            src="images/pic-1.jpg"
+            class="image user-avatar"
+            alt="Foto Ardaffa"
+          />
+          <h3 class="name user-name">Ardaffa</h3>
+          <p class="role">Siswa</p>
+          <a href="profile.html" class="btn">Lihat Profil</a>
+        </div>
+      </section>
+    </header>
+
+    <div class="side-bar">
+      <div id="close-btn">
+        <i class="fas fa-times"></i>
+      </div>
+
+      <div class="profile">
+        <img
+          src="images/pic-1.jpg"
+          class="image user-avatar"
+          alt="Foto Ardaffa"
+        />
+        <h3 class="name user-name">Ardaffa</h3>
+        <p class="role">siswa</p>
+        <a href="profile.html" class="btn">Lihat Profil</a>
+      </div>
+
+      <nav class="navbar">
+        <a href="home.html"
+          ><i class="fas fa-graduation-cap"></i><span>Beranda</span></a
+        >
+        <a href="about.html"
+          ><i class="fas fa-question"></i><span>Tentang</span></a
+        >
+        <a href="teachers.html"
+          ><i class="fas fa-chalkboard-user"></i><span>Mentor</span></a
+        >
+        <a href="contact.html"
+          ><i class="fas fa-headset"></i><span>Kontak</span></a
+        >
+      </nav>
+    </div>
+
+    <section class="contact">
+      <div class="row">
+        <div class="image">
+          <img src="images/banner1.png" alt="Ilustrasi konsultasi belajar" />
+        </div>
+
+        <form action="" method="post" id="contact-form">
+          <h3>Adakah pertanyaan?</h3>
+          <input
+            type="text"
+            placeholder="Masukkan nama Anda"
+            name="name"
+            required
+            maxlength="50"
+            class="box"
+          />
+          <input
+            type="email"
+            placeholder="Masukkan email Anda"
+            name="email"
+            required
+            maxlength="50"
+            class="box"
+          />
+          <input
+            type="tel"
+            placeholder="Masukkan nomor telepon Anda"
+            name="number"
+            required
+            maxlength="15"
+            pattern="[0-9+ ]{8,15}"
+            class="box"
+          />
+          <textarea
+            name="msg"
+            class="box"
+            placeholder="Masukkan pesan"
+            required
+            maxlength="1000"
+            cols="30"
+            rows="10"
+          ></textarea>
+          <button type="submit" class="inline-btn">Kirim Pesan</button>
+        </form>
+      </div>
+
+      <div class="box-container">
+        <div class="box">
+          <i class="fas fa-phone"></i>
+          <h3>Nomor Telepon</h3>
+          <a href="tel:+62214317656971">(021) 4317656971</a>
+          <a href="tel:+622147656971">(+62) 2147656971</a>
+        </div>
+
+        <div class="box">
+          <i class="fas fa-envelope"></i>
+          <h3>Alamat Email</h3>
+          <a href="mailto:MyLentoInfo@gmail.com">MyLentoInfo@gmail.com</a>
+        </div>
+
+        <div class="box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Alamat Kantor</h3>
+          <a
+            href="https://maps.app.goo.gl/ukmUXwLFn5nVWYg26"
+            target="_blank"
+            rel="noopener"
+            >Jalan RS. Fatmawati Raya, Pondok Labu, Cilandak, South Jakarta
+            City, Jakarta 12450</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- custom js file link  -->
+    <script src="js/script.js"></script>
+  </body>
+</html>

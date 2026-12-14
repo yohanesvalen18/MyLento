@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLento - Chat Mentor</title>
+
+    <!-- font awesome cdn link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <section class="flex">
+
+            <a href="home.html" class="logo"><img src="images/MyLentoLogo.png" alt="Logo MyLento" ></a>
+
+            <div class="icons">
+                <div id="menu-btn" class="fas fa-bars"></div>
+                <div id="user-btn" class="fas fa-user"></div>
+                <div id="toggle-btn" class="fas fa-sun"></div>
+            </div>
+
+            <div class="iconscoin">
+                <p>2</p>
+                <div id="coin-btn" class="fas fa-coins"></div>
+
+            </div>
+
+            <div class="profile">
+                <img src="images/pic-1.jpg" class="image" alt="Foto Ardaffa">
+                <h3 class="name">Ardaffa</h3>
+                <p class="role">Siswa</p>
+                <a href="profile.html" class="btn">Lihat Profil</a>
+            </div>
+
+        </section>
+
+    </header>
+
+    <div class="side-bar">
+
+        <div id="close-btn">
+            <i class="fas fa-times"></i>
+        </div>
+
+        <div class="profile">
+            <img src="images/pic-1.jpg" class="image" alt="Foto Ardaffa">
+            <h3 class="name">Ardaffa</h3>
+            <p class="role">Siswa</p>
+            <a href="profile.html" class="btn">Lihat Profil</a>
+        </div>
+
+        <nav class="navbar">
+            <a href="home.html"><i class="fas fa-graduation-cap"></i><span>Beranda</span></a>
+            <a href="about.html"><i class="fas fa-question"></i><span>Tentang</span></a>
+            <a href="teachers.html"><i class="fas fa-chalkboard-user"></i><span>Mentor</span></a>
+            <a href="contact.html"><i class="fas fa-headset"></i><span>Kontak</span></a>
+        </nav>
+
+    </div>
+
+    <section>
+        <div class="chat-container">
+            <div class="chat-bubble user">
+                <p>Halo mentor MyLento</p>
+            </div>
+            <div class="chat-bubble bot">
+                <p>Hi, sebelumnya terimakasih sudah memilih saya sebagai mentor, apakah ada yang bisa dibantu?</p>
+            </div>
+            <div class="chat-bubble user">
+                <p>Apakah saya bisa bertanya mengenai tugas saya?</p>
+            </div>
+            <div class="chat-bubble bot">
+                <p>Tentu bisa, apa yang ingin anda tanyakan?</p>
+            </div>
+            <div class="chat-bubble user">
+                <p>Saya ingin bertanya mengenai tugas sekolah yang diberikan oleh guru saya</p>
+            </div>
+            <div class="chat-bubble bot">
+                <p>Baik, mungkin bisa dijelaskan secara rinci seperti apa tugasnya</p>
+            </div>
+            <div class="chat-bubble user">
+                <p>Baik, akan saya jelaskan dan mengirim foto tugasnya</p>
+            </div>
+        </div>
+
+        <form class="chat-input-container" id="chat-form" autocomplete="off">
+            <button type="button" class="attach-button" id="attach-btn" title="Lampirkan file">
+                <i class="icon-attach">📎</i>
+            </button>
+            <input type="file" id="chat-file" accept="image/*,.pdf" hidden>
+            <input type="text" placeholder="Masukkan Pesan..." class="chat-input" aria-label="Pesan">
+            <button type="submit" class="send-button" title="Kirim">
+                <i class="icon-send">⬆</i>
+            </button>
+        </form>
+
+    </section>
+
+    <!-- custom js file link  -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
