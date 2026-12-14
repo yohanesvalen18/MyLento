@@ -1,129 +1,144 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>profile</title>
 
-<head>
-   <meta charset="UTF-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>MyLento - Profil Saya</title>
+    <!-- font awesome cdn link  -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
+    />
 
-   <!-- font awesome cdn link  -->
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-   <!-- custom css file link  -->
-   <link rel="stylesheet" href="css/style.css">
-
-</head>
-
-<body>
-
-   <header class="header">
-
+  <body>
+    <header class="header">
       <section class="flex">
+        <a href="home.html" class="logo"
+          ><img src="images\MyLentoLogo.png"
+        /></a>
 
-         <a href="home.html" class="logo"><img src="images/MyLentoLogo.png" alt="Logo MyLento" ></a>
+        <div class="icons">
+          <div id="menu-btn" class="fas fa-bars"></div>
+          <div id="user-btn" class="fas fa-user"></div>
+          <div id="toggle-btn" class="fas fa-sun"></div>
+        </div>
 
-         <div class="icons">
-            <div id="menu-btn" class="fas fa-bars"></div>
-            <div id="user-btn" class="fas fa-user"></div>
-            <div id="toggle-btn" class="fas fa-sun"></div>
-         </div>
+        <div class="iconscoin">
+          <p>2</p>
+          <div id="coin-btn" class="fas fa-coins"></div>
+        </div>
 
-         <div class="iconscoin">
-            <p>2</p>
-            <div id="coin-btn" class="fas fa-coins"></div>
-
-         </div>
-
-         <div class="profile">
-            <img src="images/pic-1.jpg" class="image" alt="Foto Ardaffa">
-            <h3 class="name">Ardaffa</h3>
-            <p class="role">siswa</p>
-            <a href="update.html" class="btn">Ubah Profil</a>
-         </div>
-
+        <div class="profile">
+          <img src="images/pic-1.jpg" class="image user-avatar" alt="" />
+          <h3 class="name user-name">Ardaffa</h3>
+          <p class="role">siswa</p>
+          <a href="profile.html" class="btn">Ubah Profil</a>
+        </div>
       </section>
+    </header>
 
-   </header>
-
-   <div class="side-bar">
-
+    <div class="side-bar">
       <div id="close-btn">
-         <i class="fas fa-times"></i>
+        <i class="fas fa-times"></i>
       </div>
 
       <div class="profile">
-         <img src="images/pic-1.jpg" class="image" alt="Foto Ardaffa">
-         <h3 class="name">Ardaffa</h3>
-         <p class="role">siswa</p>
-         <a href="update.html" class="btn">Ubah Profil</a>
+        <img src="images/pic-1.jpg" class="image user-avatar" alt="" />
+        <h3 class="name user-name">Ardaffa</h3>
+        <p class="role">siswa</p>
+        <a href="profile.html" class="btn">Ubah Profil</a>
       </div>
 
       <nav class="navbar">
-         <a href="home.html"><i class="fas fa-graduation-cap"></i><span>Beranda</span></a>
-         <a href="about.html"><i class="fas fa-question"></i><span>Tentang</span></a>
-         <a href="teachers.html"><i class="fas fa-chalkboard-user"></i><span>Mentor</span></a>
-         <a href="contact.html"><i class="fas fa-headset"></i><span>Kontak</span></a>
+        <a href="home.html"
+          ><i class="fas fa-graduation-cap"></i><span>Beranda</span></a
+        >
+        <a href="about.html"
+          ><i class="fas fa-question"></i><span>Tentang</span></a
+        >
+        <a href="teachers.html"
+          ><i class="fas fa-chalkboard-user"></i><span>Mentor</span></a
+        >
+        <a href="contact.html"
+          ><i class="fas fa-headset"></i><span>Kontak</span></a
+        >
       </nav>
+    </div>
 
-   </div>
-
-   <section class="user-profile">
-
+    <section class="user-profile">
       <h1 class="heading">Profil Anda</h1>
 
       <div class="info">
+        <div class="user">
+          <img src="images/pic-1.jpg" class="user-avatar" alt="" />
+          <h3 class="user-name">Ardaffa</h3>
+          <p>siswa</p>
+          <a href="update.html" class="inline-btn">Ubah Profil</a>
+        </div>
 
-         <div class="user">
-            <img src="images/pic-1.jpg" alt="Foto Ardaffa">
-            <h3>Ardaffa</h3>
-            <p>siswa</p>
-            <a href="update.html" class="inline-btn">Ubah Profil</a>
-         </div>
-
-         <div class="box-container">
-
-            <div class="box">
-               <div class="flex">
-                  <i class="fas fa-coins"></i>
-                  <div>
-                     <span data-coin-balance>0</span>
-                     <p>saldo koin</p>
-                  </div>
-               </div>
-               <a href="../pembayaran.html" class="inline-btn">Beli Koin</a>
+        <div class="box-container">
+          <div class="box">
+            <div class="flex">
+              <i class="fas fa-bookmark"></i>
+              <div>
+                <span>4</span>
+                <p>saved playlist</p>
+              </div>
             </div>
+            <a href="#" class="inline-btn">view playlists</a>
+          </div>
 
-            <div class="box">
-               <div class="flex">
-                  <i class="fas fa-comments"></i>
-                  <div>
-                     <span>3</span>
-                     <p>sesi konsultasi</p>
-                  </div>
-               </div>
-               <a href="chat.html" class="inline-btn">Lihat Chat</a>
+          <div class="box">
+            <div class="flex">
+              <i class="fas fa-heart"></i>
+              <div>
+                <span>33</span>
+                <p>videos liked</p>
+              </div>
             </div>
+            <a href="#" class="inline-btn">view liked</a>
+          </div>
 
-            <div class="box">
-               <div class="flex">
-                  <i class="fas fa-chalkboard-user"></i>
-                  <div>
-                     <span>2</span>
-                     <p>mentor favorit</p>
-                  </div>
-               </div>
-               <a href="teachers.html" class="inline-btn">Lihat Mentor</a>
+          <div class="box">
+            <div class="flex">
+              <i class="fas fa-comment"></i>
+              <div>
+                <span>12</span>
+                <p>videos comments</p>
+              </div>
             </div>
-
-         </div>
+            <a href="#" class="inline-btn">view comments</a>
+          </div>
+        </div>
       </div>
+    </section>
 
-   </section>
+    <!-- custom js file link  -->
+    <script src="js/script.js"></script>
 
-   <!-- custom js file link  -->
-   <script src="js/script.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedName = localStorage.getItem("profileName");
+        const savedAvatar = localStorage.getItem("profileAvatar");
 
-</body>
+        if (savedName) {
+          document.querySelectorAll(".user-name").forEach((el) => {
+            el.textContent = savedName;
+          });
+        }
 
+        if (savedAvatar) {
+          document.querySelectorAll(".user-avatar").forEach((el) => {
+            el.src = savedAvatar;
+          });
+        }
+      });
+    </script>
+  </body>
 </html>
